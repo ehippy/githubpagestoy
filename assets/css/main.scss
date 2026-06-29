@@ -1003,6 +1003,99 @@ nav ul,
   border-width: 0;
 }
 
+/* --- Table of Contents --- */
+.table-of-contents {
+  background-color: var(--light-gray);
+  border: 1px solid var(--medium-gray);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 30px 0;
+  max-width: 400px;
+}
+
+.table-of-contents .toc-title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.table-of-contents .toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.table-of-contents .toc-list li {
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+.table-of-contents .toc-list a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.table-of-contents .toc-list a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+.table-of-contents .toc-sub {
+  font-size: 0.85rem;
+  color: var(--light-text);
+}
+
+/* --- Reading time badge --- */
+.post-reading-time {
+  color: var(--light-text);
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-left: 10px;
+}
+
+/* --- Back to top button --- */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background-color: var(--accent-color);
+}
+
+/* Dark mode adjustments for TOC */
+body.dark-mode .table-of-contents {
+  background-color: #1a1a1a;
+  border-color: #333333;
+}
+
 /* Theme toggle styling */
 #theme-toggle {
   display: inline-flex;

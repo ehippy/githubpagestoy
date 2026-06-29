@@ -122,4 +122,80 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 500);
     }, 20000);
   }
+
+  // --- Reading time calculation ---
+  const readingTimeEl = document.getElementById('reading-time');
+  if (readingTimeEl) {
+    const textContent = document.querySelector('.post-content')?.textContent || '';
+    const wordCount = textContent.trim().split(/\s+/).filter(w => w.length > 0).length;
+    const readingMinutes = Math.max(1, Math.ceil(wordCount / 200));
+    readingTimeEl.textContent = ` ~${readingMinutes} min read`;
+  }
+
+  // --- Auto-generate Table of Contents ---
+  const postContent = document.querySelector('.post-content');
+  const tocContainer = document.getElementById('table-of-contents');
+  if (postContent && tocContainer) {
+    const headings = postContent.querySelectorAll('h2, h3');
+    if (headings.length >= 2) {
+      const toc = document.createElement('div');
+      toc.classList.add('table-of-contents');
+      
+      const tocTitle = document.createElement('h3');
+      tocTitle.textContent = 'Contents';
+      tocTitle.classList.add('toc-title');
+      toc.appendChild(tocTitle);
+      
+      const tocList = document.createElement('ul');
+      tocList.classList.add('toc-list');
+      
+      headings.forEach((heading, index) => {
+        const id = `section-${index}`;
+        heading.id = id;
+        
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${id}`;
+        a.textContent = heading.textContent;
+        
+        if (heading.tagName === 'H3') {
+          a.classList.add('toc-sub');
+          li.style.paddingLeft = '15px';
+        }
+        
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.getElementById(id);
+          if (target) {
+            window.scrollTo({
+              top: target.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+        
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+      
+      toc.appendChild(tocList);
+      tocContainer.appendChild(toc);
+    }
+  }
+
+  // --- Back to top button ---
+  const backToTop = document.getElementById('back-to-top');
+  if (backToTop) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    }, { passive: true });
+    
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 });
